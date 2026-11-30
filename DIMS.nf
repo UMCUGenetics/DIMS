@@ -127,7 +127,9 @@ workflow {
     SumAdducts(CollectFilled.out.filled_pgrlist, 
                HMDBparts_main.out.collect().flatten(),
                params.zscore,
-               params.preprocessing_scripts_dir)
+               params.preprocessing_scripts_dir,
+               params.adducts_pos,
+               params.adducts_neg)
 
     // Collect summed adducts parts
     CollectSumAdducts(SumAdducts.out.collect(), params.preprocessing_scripts_dir)
