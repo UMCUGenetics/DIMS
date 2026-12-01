@@ -22,7 +22,9 @@ ppm=""
 zscore=""
 matrix=""
 standard_run=""
-optional_params=( "${@:21}" )
+adducts_pos=""
+adducts_neg=""
+optional_params=( "${@:25}" )
 
 # Show usage information
 function show_help() {
@@ -33,7 +35,7 @@ function show_help() {
   fi
   printf "
   ${P}USAGE:
-    ${0} -i <input path> -o <output path> -e <email> -s <samplesheet> -n <nr_replicates> -r <resolution> -p <ppm> -z <zscore> -m <matrix> -t <standard_run> [-v] [-h]
+    ${0} -i <input path> -o <output path> -e <email> -s <samplesheet> -n <nr_replicates> -r <resolution> -p <ppm> -z <zscore> -m <matrix> -t <standard_run> [-a <adducts_pos>] [-b <adducts_neg>] [-v] [-h]
 
   ${B}REQUIRED ARGS:
     -i - full path input folder, eg /hpc/dbg_mz/raw_data/run1 (required)
@@ -48,17 +50,19 @@ function show_help() {
     -t - standard run, yes or no (required)${NC}
 
   ${C}OPTIONAL ARGS:
+    -a - adducts in positive scan mode (default "1,2")
+    -b - adducts in negative scan mode (default: "1")
     -v - verbose printing (default off)
     -h - show help${NC}
 
   ${G}EXAMPLE:
-    sh run.sh -i /hpc/dbg_mz/raw_data/run1 -o /hpc/dbg_mz/processed/run1$ -e user@umcutrecht.nl -s sampleNames.txt -n 2 -r 140000 -p 5 -z 1 -m Plasma -t yes${NC}
+    sh run.sh -i /hpc/dbg_mz/raw_data/run1 -o /hpc/dbg_mz/processed/run1$ -e user@umcutrecht.nl -s sampleNames.txt -n 2 -r 140000 -p 5 -z 1 -m Plasma -t yes -a "1,2,4,5" -b ""${NC}
 
   "
   exit 1
 }
 
-while getopts "h?v:i:o:e:s:n:r:p:z:m:t:" opt
+while getopts "h?v:i:o:e:s:n:r:p:z:m:t:a:b:" opt
 do
   case "${opt}" in
   h|\?)
@@ -76,6 +80,8 @@ do
   z) zscore=${OPTARG} ;;
   m) matrix=${OPTARG} ;;
   t) standard_run=${OPTARG} ;;
+  a) adducts_pos=${OPTARG} ;;
+  b) adducts_neg=${OPTARG} ;;
 
   esac
 done
